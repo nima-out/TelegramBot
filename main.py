@@ -15,10 +15,22 @@ bot = telebot.TeleBot(api_token)
 def send_welcome(message):
 	bot.reply_to(message, "Howdy, how are you doing?")
 
+@bot.message_handler(commands=['id'])
+def show_id(message):
+	bot.reply_to(message, f"user_id : {message.from_user.id} \nchat_id : {message.chat.id}")
+	
+
+@bot.message_handler(commands = ['about'])
+def show_about(message):
+	bot.reply_to(message,"This is a personal assistant bot capable of automating everyday tasks for you.\n to see all the usefull commands please use /help")
+
 
 @bot.message_handler(func=lambda m: True)
 def echo_all(message):
 	bot.reply_to(message, message.text)
 
+print("bot running...")
 
 bot.infinity_polling()
+
+
